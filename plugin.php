@@ -70,6 +70,19 @@ function pil_display_settings_page() {
             $count = pil_do_prune();
             $mode_text = $settings['dry_run'] ? "would have been pruned (Dry Run)" : "pruned successfully";
             echo '<div class="alert alert-success" style="padding: 10px; margin: 15px 0; background: #e2f0d9; color: #385723; border: 1px solid #c5e0b4; border-radius: 4px;">Manual prune triggered: <strong>' . $count . '</strong> links ' . $mode_text . '.</div>';
+        } elseif (isset($_POST['prune_all_links'])) {
+            $db = yourls_get_db();
+            $table_url = YOURLS_DB_TABLE_URL;
+            $results = $db->fetchObjects("SELECT keyword FROM `$table_url`");
+            $deleted_count = 0;
+            if ($results) {
+                foreach ($results as $row) {
+                    if (yourls_delete_link_by_keyword($row->keyword)) {
+                        $deleted_count++;
+                    }
+                }
+            }
+            echo '<div class="alert alert-danger" style="padding: 10px; margin: 15px 0; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 4px;"><strong>CRITICAL: Permanently deleted ALL ' . $deleted_count . ' links from the database!</strong></div>';
         } else {
             // Save settings
             $settings['link_age'] = max(1, (int)$_POST['link_age']);
@@ -155,9 +168,10 @@ HTML;
                 </tbody>
             </table>
 
-            <div style="display: flex; gap: 15px;">
+            <div style="display: flex; gap: 15px; align-items: center;">
                 <button type="submit" class="button" style="padding: 8px 20px; font-weight: bold; cursor: pointer;">Save Settings</button>
                 <button type="submit" name="run_prune" value="1" style="padding: 8px 20px; font-weight: bold; background: #dc3545; color: white; border: 1px solid #dc3545; border-radius: 4px; cursor: pointer;">Prune Now (Manual)</button>
+                <button type="submit" name="prune_all_links" value="1" style="padding: 8px 20px; font-weight: bold; background: #721c24; color: white; border: 1px solid #721c24; border-radius: 4px; cursor: pointer; margin-left: auto;" onclick="return confirm('CRITICAL WARNING: This will permanently delete ALL links from the database! This action CANNOT be undone. Are you absolutely sure you want to proceed?');">Prune ALL Links</button>
             </div>
         </form>
     </div>

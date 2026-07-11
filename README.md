@@ -11,6 +11,7 @@ A maintenance plugin for YOURLS that automatically deletes old links that have n
   - **Max Clicks**: Define a click threshold (e.g. delete links that got $\le$ $N$ clicks in that period).
 - **Dry Run Mode**: Test your parameters and view the counts of matched links without actually deleting them from the database.
 - **Manual Trigger**: Run the pruning routine instantly from the settings panel.
+- **Prune ALL Links**: A button to permanently delete all links in your database (comes with a double-confirmation safety popup).
 
 ## Installation
 
