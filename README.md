@@ -4,9 +4,13 @@ A maintenance plugin for YOURLS that automatically deletes old links that have n
 
 ## Features
 
-- **Automated Pruning**: Automatically identifies and deletes links created more than 7 days ago that have not received any clicks in the last 7 days.
-- **Database Optimization**: Keeps the links table lightweight by purging inactive redirects.
-- **Set-and-Forget**: Runs silently in the background of your YOURLS instance.
+- **Automated Background Pruning**: Runs periodically to clean up redirects based on your chosen interval.
+- **Customizable Thresholds**:
+  - **Link Age**: Only inspect links older than X days.
+  - **Click Inspection Window**: Examine click logs within a specific window of Y days.
+  - **Max Clicks**: Define a click threshold (e.g. delete links that got $\le$ $N$ clicks in that period).
+- **Dry Run Mode**: Test your parameters and view the counts of matched links without actually deleting them from the database.
+- **Manual Trigger**: Run the pruning routine instantly from the settings panel.
 
 ## Installation
 
@@ -16,7 +20,7 @@ A maintenance plugin for YOURLS that automatically deletes old links that have n
 
 ## Usage
 
-Once activated, the plugin hooks into YOURLS page loads to periodically run pruning routines on your database. No manual configuration is required.
+After activation, navigate to **Prune Inactive Links Settings** in the admin sidebar navigation menu to configure your thresholds, toggle Dry Run mode, or trigger manual prunes.
 
 ## Authors
 
